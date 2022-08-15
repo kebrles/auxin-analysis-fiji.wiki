@@ -43,7 +43,7 @@ Postup:
 - 3_measure_selected_cells_whole folder --- Nakonec se nechají automaticky změřit data pro buňky v celé složce a dojde k uložení dat do jednotlivých souborů .csv.
 
 
-Skripty pro použití v programu Pytho
+Skripty pro použití v programu Python
 
 V programu python se za použití příslušného skriptu nechají sloučit hodnoty zapsané v .csv souborech pro jednotlivé snímky v měřené složce. V případě skriptů pro lokalizaci přenašečů dojde také k automatickému vypočítání poměru hodnot signálu na PM/vnitrobuněčného signálu pro každou buňku. V případě R2D2 dojde k vypočítání poměru mezi signálem mDII/DII. Výsledkem je jeden souhrnný soubor .csv s koncovkou „_ALL“ obsahující data ze všech snímků v dané složce.
 
