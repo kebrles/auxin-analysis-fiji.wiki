@@ -33,6 +33,12 @@ Podrobně:
 - pak dojde k měření celé složky obrázků s vybranými ROI – lze měřit všechna jádra ve fotce pomocí 6_measure_all_reviewed_whole_folder nebo měřit jen selektovaná jádra pomocí 6_measure_selected_whole_folder
 --- v případě R2D2 měření proběhne za použití stejných ROI zvlášť pro oba kanály a data se uloží zvlášť do vlastních csv.
 
+Makra pro měření velikosti buněk u příslušných jader
+
+Postup:
+- 1_open_selected_ROIs_select_cells --- Otevře se fotka i se světleným kanálem a ROIe vybraných jader. Podle fotek se manuálně roztáhne každé jádro podle hranic buněk. ROIe tak zůstanou pojmenované podle názvů jader. 
+- 2_save_selected_ROIs_cells --- ROI se uloží nově jako _selected_ROIs_cells. 
+- 3_measure_selected_cells_whole folder --- Nakonec se nechají naměřit data pro buňky v celé složce.
 
 
 Tipy a triky, chyby
