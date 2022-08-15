@@ -40,6 +40,10 @@ Postup:
 - 2_save_selected_ROIs_cells --- ROI se uloží nově jako _selected_ROIs_cells. 
 - 3_measure_selected_cells_whole folder --- Nakonec se nechají naměřit data pro buňky v celé složce.
 
+Skripty pro použití v programu Python:
+
+V programu python se za použití příslušného skriptu nechají sloučit hodnoty zapsané v csv. souborech pro jednotlivé obrázky v měřené složce. V případě skriptů pro lokalizaci přenašečů dojde také k automatickému vypočítání poměru hodnot signálu na PM/vnitrobuněčného signálu pro každou buňku. V případě R2D2 dojde k vypočítání poměru mezi signálem mDII/DII signálem.
+
 
 Tipy a triky, chyby
 
