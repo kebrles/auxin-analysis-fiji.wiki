@@ -25,7 +25,6 @@ Makro upraví obrázek podle potřeby, aby šla najít veškerá jádra. Pro DII
 
 
 Podrobně:
-DII-VENUS/mDII-VENUS
 - za použití prvního makra find_ROIs_whole_folder dojde v původních fotkách k nalezení jader pro celou složku, ROI se uloží jako název fotky + _raw_ROIs
 - dále se spustí makro 2_review_image, které otevře původní obrázek pro kontrolu s ROI a také masku pro případnou kontrolu
 - v obrázku mohou být i jiné objekty než jádra, obzvlášť v krajních řezech a je potřeba je vymazat… zkontrolované a případně upravené ROI se uloží pomocí 3_save_reviewed_ROIs do složky _reviewed_ROIs
