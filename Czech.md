@@ -20,8 +20,7 @@ Postup:
 
 Makra pro kvantitativní metodu vyhodnocení auxinem řízené genové exprese pomocí obrazové analýzy
 
-Obecně:
-Makro upraví obrázek podle potřeby, aby šla najít veškerá jádra. Pro DII-VENUS, mDII-VENUS a R2D2 jsou použita jiná pomocná makra vzhledem ke svítivosti. Makro vytvoří černobílou masku, kterou použije na nalezení jader a potom vyhledá podle původní fotky řez, kde je nesilnější signál pro každé jádro vhledem k jeho velikosti. Vybraná jádra, každé jen jednou, se uloží jako objekty ROI a následuje kontrola, ruční přebrání jader podle zájmu, a nakonec jejich naměření. Pro R2D2 se najdou jádra v kanálu představujícím mDII a ty stejné objekty se použijí pro kanál DII. 
+První makro upraví snímek tak, aby šla automaticky vyhledat veškerá jádra. Pro DII-VENUS, mDII-VENUS a R2D2 jsou použita jiná pomocná makra pro úpravu vzhledem ke svítivosti. Makro vytvoří automaticky černobílou masku, kterou použije k nalezení jader. Potom vyhledá podle původního snímku řez, kde je nesilnější signál pro každé jádro vhledem k jeho velikosti a daný ROI tam zařadí. Vybraná jádra, každé jen jednou, se automaticky uloží jako objekty ROI pro každý snímek zvlášť. Následuje kontrola, manuální výběr jader podle zájmu, a nakonec jejich naměření. Pro R2D2 jsou jádra nalezena v kanálu představujícím mDII a stejné objekty ROI jsou poté použity také pro kanál DII.
 
 
 Podrobně:
