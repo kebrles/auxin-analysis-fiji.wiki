@@ -43,18 +43,20 @@ Postup:
 - 3_measure_selected_cells_whole folder --- Nakonec se nechají automaticky změřit data pro buňky v celé složce a dojde k uložení dat do jednotlivých souborů .csv.
 
 
-Skripty pro použití v programu Python:
+Skripty pro použití v programu Pytho
 
-V programu python se za použití příslušného skriptu nechají sloučit hodnoty zapsané v csv. souborech pro jednotlivé obrázky v měřené složce. V případě skriptů pro lokalizaci přenašečů dojde také k automatickému vypočítání poměru hodnot signálu na PM/vnitrobuněčného signálu pro každou buňku. V případě R2D2 dojde k vypočítání poměru mezi signálem mDII/DII signálem.
+V programu python se za použití příslušného skriptu nechají sloučit hodnoty zapsané v .csv souborech pro jednotlivé snímky v měřené složce. V případě skriptů pro lokalizaci přenašečů dojde také k automatickému vypočítání poměru hodnot signálu na PM/vnitrobuněčného signálu pro každou buňku. V případě R2D2 dojde k vypočítání poměru mezi signálem mDII/DII. Výsledkem je jeden souhrnný soubor .csv s koncovkou „_ALL“ obsahující data ze všech snímků v dané složce.
 
 
-Tipy a triky, chyby
+Tipy a triky, chyby - nedokončené
 
-Makra byla vytvořena pro foto ve formátu Z-Stack, bude fungovat jen pro jednu fotku?
+- Makra byla vytvořena pro foto ve formátu Z-Stack, bude fungovat jen pro jednu fotku?
+- Je potřeba mít makra uložená na správném místě v počítači, aby fungovalo to volání… nebo si to nějak změnit. A musí to být ve složce s názvem my_macros.
+- Pro otevírání obrázků pro analýzu celé složky na začátku je potřeba mít vyplou možnost, kde se program ptá na formát při otevírání fotky.
+- Chyba při hledání best stacku…. Může se stát, že se všechny buňky zařadí do jednoho stacku… řešení je možná mít otevřené zároveň i ty pomocná makra a ty obě makra číslo 1, ale spíš myslim, že pomohlo nejdřív udělat to pro jednu fotku zvlášť za použití makra 2_find_ROIs a pak až teprve to pustit pro celou složku. 
+- Kontrola pojmenování kanálů C=0 a tak jako ten červený a zelený…
+- taky záleží, kolik kanálů člověk snímal… třeba já tam mám navíc ten světelný kanál, ale kdyby tam nebyl, tak se to musí upravit celé jinak 
+- Data je potřeba mít rozdělená do složek podle příslušných linií. V případě měření lokalizace auxinových přenašečů je vyžadována navíc složka obsahující veškeré předem vytvořené masky k měřeným mikroskopickým snímkům.
+- Fotografie byly snímány ve formátu .czi
+- Při použití merge v Pythonu je potřeba napsat kód a buď _selected pro sloučení všech _selected nebo nic pro sloučení dat měřených z celých snímků.
 
-Je potřeba mít makra uložená na správném místě v počítači, aby fungovalo to volání… nebo si to nějak změnit. A musí to být ve složce s názvem my_macros.
-Pro otevírání obrázků pro analýzu celé složky na začátku je potřeba mít vyplou možnost, kde se program ptá na formát při otevírání fotky.
-
-Chyba při hledání best stacku…. Může se stát, že se všechny buňky zařadí do jednoho stacku… řešení je možná mít otevřené zároveň i ty pomocná makra a ty obě makra číslo 1, ale spíš myslim, že pomohlo nejdřív udělat to pro jednu fotku zvlášť za použití makra 2_find_ROIs a pak až teprve to pustit pro celou složku.
-
-Kontrola pojmenování kanálů jako např. C=0 a podobně jako ten červený a  zelený…
