@@ -17,9 +17,23 @@ Postup:
 - nakonec pro měření vybraných ROIů se dá 9_measure pro jednu fotku nebo pro celou složku 9_measure_whole_folder
 
 
+
 Makra pro kvantitativní metodu vyhodnocení auxinem řízené genové exprese pomocí obrazové analýzy
 
 Obecně:
+Makro upraví obrázek podle potřeby, aby šla najít veškerá jádra. Pro DII-VENUS, mDII-VENUS a R2D2 jsou použita jiná pomocná makra vzhledem ke svítivosti. Makro vytvoří černobílou masku, kterou použije na nalezení jader a potom vyhledá podle původní fotky řez, kde je nesilnější signál pro každé jádro vhledem k jeho velikosti. Vybraná jádra, každé jen jednou, se uloží jako objekty ROI a následuje kontrola, ruční přebrání jader podle zájmu, a nakonec jejich naměření. Pro R2D2 se najdou jádra v kanálu představujícím mDII a ty stejné objekty se použijí pro kanál DII. 
+
+
+Podrobně:
+DII-VENUS/mDII-VENUS
+- za použití prvního makra find_ROIs_whole_folder dojde v původních fotkách k nalezení jader pro celou složku, ROI se uloží jako název fotky + _raw_ROIs
+- dále se spustí makro 2_review_image, které otevře původní obrázek pro kontrolu s ROI a také masku pro případnou kontrolu
+- v obrázku mohou být i jiné objekty než jádra, obzvlášť v krajních řezech a je potřeba je vymazat… zkontrolované a případně upravené ROI se uloží pomocí 3_save_reviewed_ROIs do složky _reviewed_ROIs
+- dál se použije 4_open_reviewed_select_ROIs pro výběr přímo jader, která chci měřit, pokud nechci měřit celou fotku, otevře se jenom původní fotka s ROI
+- vybrané ROI se uloží pomocí 5_save_selected_ROIs do složky _selected_ROIs
+- pak dojde k měření celé složky obrázků s vybranými ROI – lze měřit všechna jádra ve fotce pomocí 6_measure_all_reviewed_whole_folder nebo měřit jen selektovaná jádra pomocí 6_measure_selected_whole_folder
+--- v případě R2D2 měření proběhne za použití stejných ROI zvlášť pro oba kanály a data se uloží zvlášť do vlastních csv.
+
 
 
 Tipy a triky, chyby
@@ -31,4 +45,4 @@ Pro otevírání obrázků pro analýzu celé složky na začátku je potřeba m
 
 Chyba při hledání best stacku…. Může se stát, že se všechny buňky zařadí do jednoho stacku… řešení je možná mít otevřené zároveň i ty pomocná makra a ty obě makra číslo 1, ale spíš myslim, že pomohlo nejdřív udělat to pro jednu fotku zvlášť za použití makra 2_find_ROIs a pak až teprve to pustit pro celou složku.
 
-Kontrola pojmenování kanálů C=0 a tak jako ten červený a  zelený…
+Kontrola pojmenování kanálů jako např. C=0 a podobně jako ten červený a  zelený…
