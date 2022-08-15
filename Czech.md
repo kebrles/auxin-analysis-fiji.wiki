@@ -14,7 +14,7 @@ Postup:
 - makro 7_open_preselected_ROIs otevře vybrané ROI pro analýzu a je možnost ještě je případně upravit nebo vymazat
 - makro 8_save_selected_ROIs uloží finální ROI do složky s koncovkou „_selected_ROIs“
 - nakonec pro měření vybraných ROI se použije 9_measure pro samostatný snímek, nebo 9_measure_whole_folder pro celou složku – makro uloží naměřené hodnoty pro každý snímek zvlášť do souboru .csv
-
+- k dispozici jsou navíc makra s volitelnými mezikroky uložená ve složce „optional“
 
 
 
