@@ -1,7 +1,7 @@
-Makra pro kvantitativní metodu vyhodnocení lokalizace auxinových přenašečů pomocí obrazové analýzy:
+Makra pro kvantitativní metodu vyhodnocení lokalizace auxinových přenašečů pomocí obrazové analýzy
 
-Obecně: 
-Vezme skelet a fotku Z-Stacku, najde buňky a zařadí je do nejostřejšího řezu jednotlivě, člověk si vybere buňky pro analýzu a zbylé vymaže, může si vymazané buňky uložit jako stomata pro další analýzu, pak se čistě vybrané buňky nechají změřit automaticky na hodnoty znázorňující membránu o tloušťce 2 pixely a k tomu přiřazenou hodnotu představující celý vnitřek buňky.
+Makro otevře měřený snímek (nasnímaný jako Z-Stack) a k němu příslušnou předem vytvořenou masku. Dále podle masky vytvoří ROI pro jednotlivé objekty, které automaticky jednotlivě zařadí do nejvhodnějšího řezu původního snímku podle toho, kde je hodnota signálu „pod čarou“ nejsilnější. V dalších kroku se z ROI manageru manuálně vymažou buňky, které nejsou v zájmu měření – v mém případě to byly příliš malé buňky a buňky stomatální linie, a také případné objekty, které mohly vzniknout jako artefakty při tvorbě masky. Zbylé ROI představující dlaždicové buňky se uloží pomocí dalšího makra, které zároveň vytvoří složku pro vymazané ROI a ty se uloží jako buňky stomatální linie, se kterými se tak dá později dále pracovat. Pomocí dalšího makra dojde k naměření hodnot pro vybrané ROI. Makro změří pro každou buňku hodnoty oblasti o tloušťce 2 pixely znázorňující plazmatickou membránu a k tomu také oblast představující celý vnitřek buňky. Naměřené hodnoty se pro každý snímek automaticky uloží do vlastních csv. souborů.
+
 
 Postup:
 - použije se složka „macros_skelets“
