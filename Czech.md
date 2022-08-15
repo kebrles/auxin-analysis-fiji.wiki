@@ -24,13 +24,16 @@ První makro upraví snímek tak, aby šla automaticky vyhledat veškerá jádra
 
 
 Podrobně:
-- za použití prvního makra find_ROIs_whole_folder dojde v původních fotkách k nalezení jader pro celou složku, ROI se uloží jako název fotky + _raw_ROIs
-- dále se spustí makro 2_review_image, které otevře původní obrázek pro kontrolu s ROI a také masku pro případnou kontrolu
-- v obrázku mohou být i jiné objekty než jádra, obzvlášť v krajních řezech a je potřeba je vymazat… zkontrolované a případně upravené ROI se uloží pomocí 3_save_reviewed_ROIs do složky _reviewed_ROIs
-- dál se použije 4_open_reviewed_select_ROIs pro výběr přímo jader, která chci měřit, pokud nechci měřit celou fotku, otevře se jenom původní fotka s ROI
-- vybrané ROI se uloží pomocí 5_save_selected_ROIs do složky _selected_ROIs
-- pak dojde k měření celé složky obrázků s vybranými ROI – lze měřit všechna jádra ve fotce pomocí 6_measure_all_reviewed_whole_folder nebo měřit jen selektovaná jádra pomocí 6_measure_selected_whole_folder
---- v případě R2D2 měření proběhne za použití stejných ROI zvlášť pro oba kanály a data se uloží zvlášť do vlastních csv.
+- pro analýzu se použije sada maker s příslušným názvem (DII-VENUS, mDII-VENUS či R2D2)
+- za použití prvního makra 1_find_ROIs_whole_folder dojde v původních snímcích k nalezení jader pro celou složku, příslušné ROI se uloží do složky s názvem snímku a koncovkou „_raw_ROIs“
+- dále se spustí makro 2_review_image, které otevře původní obrázek s ROI a také vytvořenou masku pro případnou kontrolu
+- manuálně se vymažou případné nežádoucí objekty, které mohly vzniknout například v krajních řezech
+- po provedené kontrole se zbylé ROI uloží pomocí makra 3_save_reviewed_ROIs do složky s názvem příslušného snímku a s koncovkou „_reviewed_ROIs“
+- dále se použije makro 4_open_reviewed_select_ROIs, které otevře původní snímek a příslušné ROI – je možnost vymazat nechtěné ROI, pokud není mým cílem měřit celý snímek, a provést finální kontrolu
+- vybrané ROI se uloží pomocí makra 5_save_selected_ROIs do složky s názvem snímku a koncovkou „_selected_ROIs“
+- nakonec dojde k měření celé složky obrázků s příslušnými vybranými ROI – lze měřit všechna jádra ve snímku pomocí 6_measure_all_reviewed_whole_folder nebo měřit pouze selektovaná jádra pomocí 6_measure_selected_whole_folder, naměřená data se uloží zvlášť pro každý snímek do příslušného .csv souboru
+- v případě linií R2D2 dojde automaticky k měření jader pro oba kanály za použití stejných ROI, naměřená data se uloží zvlášť do vlastních .csv souborů 
+
 
 Makra pro měření velikosti buněk u příslušných jader
 
