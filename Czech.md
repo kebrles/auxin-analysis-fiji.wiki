@@ -38,9 +38,10 @@ Podrobně:
 Makra pro měření velikosti buněk u příslušných jader
 
 Postup:
-- 1_open_selected_ROIs_select_cells --- Otevře se fotka i se světleným kanálem a ROIe vybraných jader. Podle fotek se manuálně roztáhne každé jádro podle hranic buněk. ROIe tak zůstanou pojmenované podle názvů jader. 
-- 2_save_selected_ROIs_cells --- ROI se uloží nově jako _selected_ROIs_cells. 
-- 3_measure_selected_cells_whole folder --- Nakonec se nechají naměřit data pro buňky v celé složce.
+- 1_open_selected_ROIs_select_cells --- Otevře snímek i se světleným kanálem a ROI vybraných jader. Podle snímků se manuálně roztáhne každé jádro přibližně dle hranic buněk. ROI buněk tak zůstanou přiřazené k jednotlivým jádrům. 
+- 2_save_selected_ROIs_cells --- ROI se uloží nově do složky s koncovkou „_selected_ROIs_cells“. 
+- 3_measure_selected_cells_whole folder --- Nakonec se nechají automaticky změřit data pro buňky v celé složce a dojde k uložení dat do jednotlivých souborů .csv.
+
 
 Skripty pro použití v programu Python:
 
