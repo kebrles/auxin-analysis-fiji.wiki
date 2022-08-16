@@ -1,26 +1,26 @@
 # Úvod 
-Dvě rozdílné úlohy:
-* skelety
-* fluorescenční signál v jádrech
 
 ## Popis dat
-Obrázky ve formátu .czi jako Z-stack (většinou 5 - 8 vrstev) - 3 kanály.
-
+Analyzované snímky byly ve formátu .czi pořízených jako Z-Stack (cca 7 řezů).
+Byly provedeny dva druhy měření:
+* fluorescenční signál na plazmatické membráně a ve vnitrobuněčném prostoru - snímáno v 1 fluorescenčním kanálu
+* fluorescenční signál v jádrech - snímáno v 1 (DII-VENUS, mDII-VENUS) nebo 2 fluorescenčních kanálech (R2D2) + světelném kanálu
    
 
 ## Popis maker
-Makra jsou sekvenčně číslována podle pořadí spouštění. Vstupem makra je buď složka s obrázky ke zpracování či soubor s uloženými ROI vytvořený předchozím makrem. 
+Makra jsou sekvenčně číslována podle pořadí jejich spuštění.
 
 
-# Buňky a skelety - kvantitativní vyhodnocení lokalizace auxinových přenašečů pomocí obrazové analýzy
-Z původního snímku se manuálně vytvoří černobílá maska, název masky musí obsahovat název původního snímku a musí končit slovem „skeleton“, uloží se do složky pojmenované „skeleton“ do příslušného adresáře obsahujícího složky s původními snímky.
+# Měření intenzity signálu na plazmatické membráně a uvnitř buněk (kvantitativní vyhodnocení lokalizace auxinových přenašečů pomocí obrazové analýzy)
 
 ## Manuální příprava dat
+Z původního snímku byla manuálně vytvořena černobílá maska. Název masky obsahuje název původního snímku a končí slovem „skeleton“. Všechny masky jsou uloženy ve složce pojmenované „skeleton“ v příslušném adresáři obsahujícím původními snímky.
+
 První použité makro otevře měřený snímek (nasnímaný jako Z-Stack) a k němu příslušnou předem vytvořenou masku. Dále podle masky vytvoří ROI pro jednotlivé objekty, které automaticky jednotlivě zařadí do nejvhodnějšího řezu původního snímku podle toho, kde je hodnota signálu „pod čarou“ nejsilnější. V dalších kroku se z ROI manageru manuálně vymažou buňky, které nejsou v zájmu měření – v mém případě to byly příliš malé buňky a buňky stomatální linie, a také případné objekty, které mohly vzniknout jako artefakty při tvorbě masky. Zbylé ROI představující dlaždicové buňky se uloží pomocí dalšího makra, které zároveň vytvoří složku pro vymazané ROI a ty se uloží jako buňky stomatální linie, se kterými se tak dá později dále pracovat. Pomocí dalšího makra dojde k naměření hodnot pro vybrané ROI. Makro změří pro každou buňku hodnoty oblasti o tloušťce 2 pixely znázorňující plazmatickou membránu a k tomu také oblast představující celý vnitřek buňky. Naměřené hodnoty se pro každý snímek automaticky uloží do vlastních .csv souborů.
 
 
 ### Postup spouštění maker
-Pro další kroky se použijí makra ze složky `/Fiji_macros/macros_skelets`
+Pro další kroky procesu analýzy se použijí makra ze složky `/Fiji_macros/macros_skelets`.
 
 **Kroky zpracování:**
 1. `2_find_ROIs.ijm` - jako první se použije makro  pro samostatný snímek, nebo 2_find_ROIs_whole_folder pro celou složku snímků, vyhledané ROI se uloží pro každý snímek zvlášť do složky s koncovkou „_raw_ROIs“.
@@ -71,13 +71,11 @@ V programu python se za použití příslušného skriptu nechají sloučit hodn
 
 Tipy a triky, chyby - nedokončené
 
-- Makra byla vytvořena pro foto ve formátu Z-Stack, bude fungovat jen pro jednu fotku?
 - Je potřeba mít makra uložená na správném místě v počítači, aby fungovalo to volání… nebo si to nějak změnit. A musí to být ve složce s názvem my_macros.
 - Pro otevírání obrázků pro analýzu celé složky na začátku je potřeba mít vyplou možnost, kde se program ptá na formát při otevírání fotky.
 - Chyba při hledání best stacku…. Může se stát, že se všechny buňky zařadí do jednoho stacku… řešení je možná mít otevřené zároveň i ty pomocná makra a ty obě makra číslo 1, ale spíš myslim, že pomohlo nejdřív udělat to pro jednu fotku zvlášť za použití makra 2_find_ROIs a pak až teprve to pustit pro celou složku. 
 - Kontrola pojmenování kanálů C=0 a tak jako ten červený a zelený…
 - taky záleží, kolik kanálů člověk snímal… třeba já tam mám navíc ten světelný kanál, ale kdyby tam nebyl, tak se to musí upravit celé jinak 
 - Data je potřeba mít rozdělená do složek podle příslušných linií. V případě měření lokalizace auxinových přenašečů je vyžadována navíc složka obsahující veškeré předem vytvořené masky k měřeným mikroskopickým snímkům.
-- Fotografie byly snímány ve formátu .czi
 - Při použití merge v Pythonu je potřeba napsat kód a buď _selected pro sloučení všech _selected nebo nic pro sloučení dat měřených z celých snímků.
 
