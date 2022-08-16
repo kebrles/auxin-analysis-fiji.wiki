@@ -65,7 +65,7 @@ Pro veškeré kroky procesu analýzy se použijí makra z příslušné složky 
 
 3. `3_measure_selected_cells_whole folder.ijm` – automaticky změří hodnoty pro ROI každého snímku v celé složce; automaticky uloží naměřené hodnoty pro každý snímek do příslušných souborů `.csv`
 
-# Python skripty
+# Python skripty pro sjednocení `.csv` souborů jednotlivých snímků v celé složce
 
 V příkazové řádce se pomocí interpretu programovacího jazyka Python spouští příslušné skripty umístěné ve složce `/python_csv_merge`, které automaticky sloučí hodnoty zapsané v `.csv` souborech pro jednotlivé snímky v dané složce. V případě skriptů na lokalizaci přenašečů dojde také pro každou buňku k automatickému vypočítání poměru hodnot signálu na plazmatické membráně/vnitrobuněčného signálu. V případě R2D2 dojde pro každou buňku k vypočítání poměru mezi hodnotami signálu ve fluorescenčních kanálech (mDII:ntdTomato/DII:n3xVenus). Výsledkem je pak jeden souhrnný soubor `.csv` obsahující naměřené hodnoty ze všech snímků v dané složce. Skripty mohou sloučit buď naměřené hodnoty ze všech zkontrolovaných ROI ve snímcích do společného souboru s koncovkou „_ALL“, nebo mohou sloučit naměřené hodnoty ze všech vybraných ROI ve snímcích do souboru s koncovkou "_selected_ALL".
 
