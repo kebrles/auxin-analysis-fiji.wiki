@@ -23,4 +23,18 @@ A black and white mask was manually created from the original image. The mask na
 
 For the next steps of the analysis, macros from the `/Fiji_macros/macros_skelets` folder are used in the order listed below.
 
+**Processing steps:**
+1. `2_find_ROIs.ijm` - starts searching for ROI cells according to a predefined mask for a single frame, then `2_find_ROIs_whole_folder.ijm` searches for ROIs for the entire folder of images; automatically individually arranges the searched ROIs according to the original image into the most appropriate slice where the highest signal intensity is for the plasma membrane region of the cell; finally saves the ROIs for each image separately into its own folder with the ending "_raw_ROIs"
+
+2. `3_review_image.ijm` - opens a selected image with the appropriate ROIs; user manually checks to see if the ROIs of the cells have been assigned to different slices in the Z-Stack; user manually deletes ROIs not suitable for analysis or ROIs of unwanted cells (in my case - cells which are too small and cells of the stomatal lineage)
+
+3. `6_save_preselected_ROIs.ijm` - automatically saves the remaining ROIs for a given image to a folder with the ending "_preselected_ROIs" and saves the deleted ROIs to a folder with the ending "_stomata_ROIs" for further processing if needed
+
+4. `7_open_preselected_ROIs.ijm` - opens pre-selected ROIs for analysis to allow final editing of ROIs and additional deletion if necessary
+
+5. `8_save_selected_ROIs.ijm` - saves the final ROIs for measurement to a folder with the ending "_selected_ROIs"
+
+6. `9_measure.ijm` - measure data for the selected ROI of a single frame, or `9_measure_whole_folder.ijm` of the whole folder - the macro measures for each ROI the preset values first in a 2 pixel thick area representing the plasma membrane of the cell and then in an area representing the whole inside of the respective cell; the macro automatically saves the measured values for each frame separately in a `.csv` file
+
+* In addition, there are macros representing optional intermediate steps in the `/Fiji_macros/macros_skelets/optional` folder.
 
