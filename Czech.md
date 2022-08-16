@@ -34,7 +34,7 @@ Pro další kroky se použijí makra ze složky `/Fiji_macros/macros_skelets`
 
 6. `8_save_selected_ROIs.ijm` - uloží finální ROI do složky s koncovkou „_selected_ROIs“
 
-7.  `9_measure nakonec`-pro měření vybraných ROI se použije pro samostatný snímek, nebo 9_measure_whole_folder pro celou složku – makro uloží naměřené hodnoty pro každý snímek zvlášť do souboru `.csv`
+7.  `9_measure.ijm` nakonec-pro měření vybraných ROI se použije pro samostatný snímek, nebo 9_measure_whole_folder pro celou složku – makro uloží naměřené hodnoty pro každý snímek zvlášť do souboru `.csv`
 
 Ve složce `/Fiji_macros/macros_skelets/optional` jsou makra s volitelnými mezikroky (příklad?)
 
