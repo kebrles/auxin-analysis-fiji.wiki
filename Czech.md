@@ -1,7 +1,7 @@
 # Úvod 
 
 ## Popis dat
-Analyzované snímky byly ve formátu .czi pořízených jako Z-Stack (cca 7 řezů).
+Analyzované snímky byly uloženy ve formátu `.czi` pořízených jako Z-Stack (cca 7 řezů).
 Byly provedeny dva druhy měření:
 * fluorescenční signál na plazmatické membráně a ve vnitrobuněčném prostoru - snímáno v 1 fluorescenčním kanálu
 * fluorescenční signál v jádrech - snímáno v 1 (DII-VENUS, mDII-VENUS) nebo 2 fluorescenčních kanálech (R2D2) + světelném kanálu
