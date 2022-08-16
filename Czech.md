@@ -7,15 +7,15 @@ Byly provedeny dva druhy měření:
 * fluorescenční signál v jádrech - snímáno v 1 (DII-VENUS, mDII-VENUS) nebo 2 fluorescenčních kanálech (R2D2) + světelném kanálu
    
 ## Popis maker
-Makra jsou sekvenčně číslována podle pořadí jejich spuštění.
+Makra jsou sekvenčně číslována podle pořadí jejich spuštění. Pro správnou funkci maker je vyžadováno stažení doplňkových maker uložených ve složce `/Fiji_macros/auxiliary_macros`.
 
-# Měření intenzity signálu na plazmatické membráně a uvnitř buněk (kvantitativní vyhodnocení lokalizace auxinových přenašečů pomocí obrazové analýzy)
+# Měření intenzity fluorescenčního signálu na plazmatické membráně a uvnitř buněk (kvantitativní vyhodnocení lokalizace auxinových přenašečů pomocí obrazové analýzy)
 
 ## Manuální příprava dat
 Z původního snímku byla manuálně vytvořena černobílá maska. Název masky obsahuje název původního snímku a končí slovem „skeleton“. Všechny masky jsou uloženy ve složce pojmenované „skeleton“ v příslušném adresáři obsahujícím původními snímky.
 
 ## Postup spouštění maker
-Pro další kroky procesu analýzy se použijí makra ze složky `/Fiji_macros/macros_skelets`.
+Pro další kroky procesu analýzy se použijí makra ze složky `/Fiji_macros/macros_skelets`, a to v pořadí uvedeném níže.
 
 **Kroky zpracování:**
 1. `2_find_ROIs.ijm` – spustí vyhledání ROI buněk podle předem vytvořené masky pro samostatný snímek, dále `2_find_ROIs_whole_folder.ijm` provede vyhledání ROI pro celou složku snímků; vyhledané ROI automaticky jednotlivě zařadí podle původního snímku do nejvhodnějšího řezu, kde je nejvyšší intenzita signálu pro oblast plazmatické membrány dané buňky; nakonec uloží ROI pro každý snímek zvlášť do vlastní složky s koncovkou „_raw_ROIs“
@@ -33,34 +33,41 @@ Pro další kroky procesu analýzy se použijí makra ze složky `/Fiji_macros/m
 * Ve složce `/Fiji_macros/macros_skelets/optional` jsou navíc makra představující volitelné mezikroky. (příklad?)
 
 
-# Makra pro kvantitativní metodu vyhodnocení auxinem řízené genové exprese pomocí obrazové analýzy
+# Měření intenzity fluorescenčního signálu v oblasti buněčných jader (kvantitativní vyhodnocení auxinem řízené genové exprese pomocí obrazové analýzy)
 
-První makro upraví snímek tak, aby šla automaticky vyhledat veškerá jádra. Pro DII-VENUS, mDII-VENUS a R2D2 jsou použita jiná pomocná makra pro úpravu vzhledem ke svítivosti. Makro vytvoří automaticky černobílou masku, kterou použije k nalezení jader. Potom vyhledá podle původního snímku řez, kde je nesilnější signál pro každé jádro vhledem k jeho velikosti a daný ROI tam zařadí. Vybraná jádra, každé jen jednou, se automaticky uloží jako objekty ROI pro každý snímek zvlášť. Následuje kontrola, manuální výběr jader podle zájmu, a nakonec jejich naměření. Pro R2D2 jsou jádra nalezena v kanálu představujícím mDII a stejné objekty ROI jsou poté použity také pro kanál DII.
+## Manuální příprava dat
+Není vyžadována.
 
+## Postup spouštění maker
+Pro veškeré kroky procesu analýzy se použijí makra z příslušné složky `/Fiji_macros/macros_VENUS/DII-V`, `/Fiji_macros/macros_VENUS/mDII-V` nebo `/Fiji_macros/macros_R2D2` podle druhu použitého reportéru, a to v pořadí uvedeném níže. Výběr správého souboru maker je rozhodujízí z důvodu rozdílného počtu snímaných kanálů a také z důvodu rozdílných hodnot intenzity fluorescenčního signálu, což vyžaduje použití rozdílných doplňkových maker na prvotní úpravu snímků.
 
-Podrobně:
-- pro analýzu se použije sada maker s příslušným názvem (DII-VENUS, mDII-VENUS či R2D2)
-- za použití prvního makra 1_find_ROIs_whole_folder dojde v původních snímcích k nalezení jader pro celou složku, příslušné ROI se uloží do složky s názvem snímku a koncovkou „_raw_ROIs“
-- dále se spustí makro 2_review_image, které otevře původní obrázek s ROI a také vytvořenou masku pro případnou kontrolu
-- manuálně se vymažou případné nežádoucí objekty, které mohly vzniknout například v krajních řezech
-- po provedené kontrole se zbylé ROI uloží pomocí makra 3_save_reviewed_ROIs do složky s názvem příslušného snímku a s koncovkou „_reviewed_ROIs“
-- dále se použije makro 4_open_reviewed_select_ROIs, které otevře původní snímek a příslušné ROI – je možnost vymazat nechtěné ROI, pokud není mým cílem měřit celý snímek, a provést finální kontrolu
-- vybrané ROI se uloží pomocí makra 5_save_selected_ROIs do složky s názvem snímku a koncovkou „_selected_ROIs“
-- nakonec dojde k měření celé složky obrázků s příslušnými vybranými ROI – lze měřit všechna jádra ve snímku pomocí 6_measure_all_reviewed_whole_folder nebo měřit pouze selektovaná jádra pomocí 6_measure_selected_whole_folder, naměřená data se uloží zvlášť pro každý snímek do příslušného .csv souboru
-- v případě linií R2D2 dojde automaticky k měření jader pro oba kanály za použití stejných ROI, naměřená data se uloží zvlášť do vlastních .csv souborů 
+**Kroky zpracování:**
+1. `1_find_ROIs_whole_folder.ijm` – v původních snímcích dojde pro celou složku k automatickému nalezení ROI představujících oblasti jader – makro upraví snímek podle příslušného pomocného makra vzhledem k vybranému reportéru a vytvoří černobílou masku, kterou následně použije k nalezené oblastí jader; pro každé jádro může dojít k nalezení ROI ve více řezech, a proto podle původního snímku makro automaticky vybere ROI umístěný v řezu, kde je intenzita signálu pro danou oblast jádra nejvyšší vzhledem k její velikosti, překrývající se ROI v dané oblasti z ostatních řezů vymaže; vybrané oblasti, každá ve snímku pouze 1x, makro nakonec automaticky uloží pro každý snímek zvlášť do příslušné složky s koncovkou „_raw_ROIs“
+* V případě R2D2 makro pracuje pouze s více svítícím kanálem.
 
+2. `2_review_image.ijm` – otevře původní snímek s vybranými ROI a také vytvořenou masku pro případnou kontrolu; v tomto kroku je vhodné manuálně vymazat  nežádoucí ROI, které mohly vzniknout například v krajních řezech
 
-## Makra pro měření velikosti buněk u příslušných jader
+3. `3_save_reviewed_ROIs.ijm` – po provedené kontrole uloží zbylé ROI do složky s koncovkou „_reviewed_ROIs“
 
-Postup:
-- 1_open_selected_ROIs_select_cells --- Otevře snímek i se světleným kanálem a ROI vybraných jader. Podle snímků se manuálně roztáhne každé jádro přibližně dle hranic buněk. ROI buněk tak zůstanou přiřazené k jednotlivým jádrům. 
-- 2_save_selected_ROIs_cells --- ROI se uloží nově do složky s koncovkou „_selected_ROIs_cells“. 
-- 3_measure_selected_cells_whole folder --- Nakonec se nechají automaticky změřit data pro buňky v celé složce a dojde k uložení dat do jednotlivých souborů .csv.
+4. `4_open_reviewed_select_ROIs.ijm` – otevře původní snímek se zkontrolovanými ROI – je možnost provést finální kontrolu a vymazat nechtěné ROI, například pokud není mým cílem měřit jádra v celém snímku
 
+5. `5_save_selected_ROIs.ijm` – uloží vybrané ROI do složky s koncovkou „_selected_ROIs“
+
+6. `6_measure_all_reviewed_whole_folder.ijm`– změří požadované hodnoty pro všechny zkontrolované ROI ve snímcích pro celou složku, nebo `6_measure_selected_whole_folder.ijm`– změří požadované hodnoty pro všechny vybrané ROI ve snímcích pro celou složku; naměřené hodnoty uloží automaticky pro každý snímek zvlášť do příslušného `.csv` souboru 
+*  V případě R2D2 makro automaticky naměří hodnoty pro oba fluorescenční kanály zvlášť za použití stejných ROI; naměřené hodnoty nakonec uloží zvlášť do dvou `.csv` souborů odlišených koncovkou v názvu.
+
+## Makra pro dodatečné změření velikosti buněk příslušných jader
+
+**Kroky zpracování:**
+1. `1_open_selected_ROIs_select_cells.ijm` – otevře původní snímek i se světleným kanálem a dříve vybranými ROI (složka s koncovkou „_selected_ROIs“); podle snímků se manuálně roztáhne oblast každého ROI dle viditelných hranic buněk (ROI oblastí buněk tak zůstanou přiřazené stejným názvem k jednotlivým ROI oblastí jader)  
+
+2. `2_save_selected_ROIs_cells.ijm` – uloží nové oblasti ROI do složky s koncovkou „_selected_ROIs_cells“
+
+3. `3_measure_selected_cells_whole folder.ijm` – automaticky změří hodnoty pro ROI každého snímku v celé složce; automaticky uloží naměřené hodnoty pro každý snímek do příslušných souborů `.csv`
 
 # Skripty pro použití v programu Python
 
-V programu python se za použití příslušného skriptu nechají sloučit hodnoty zapsané v .csv souborech pro jednotlivé snímky v měřené složce. V případě skriptů pro lokalizaci přenašečů dojde také k automatickému vypočítání poměru hodnot signálu na PM/vnitrobuněčného signálu pro každou buňku. V případě R2D2 dojde k vypočítání poměru mezi signálem mDII/DII. Výsledkem je jeden souhrnný soubor .csv s koncovkou „_ALL“ obsahující data ze všech snímků v dané složce.
+V programu python se za použití příslušného skriptu nechají automaticky sloučit hodnoty zapsané v `.csv` souborech pro jednotlivé snímky v dané složce. V případě skriptů na lokalizaci přenašečů dojde také pro každou buňku k automatickému vypočítání poměru hodnot signálu na plazmatické membráně/vnitrobuněčného signálu. V případě R2D2 dojde pro každou buňku k vypočítání poměru mezi hodnotami signálu ve fluorescenčních kanálech (mDII:ntdTomato/DII:n3xVenus). Výsledkem je pak v každém případě jeden souhrnný soubor `.csv` s koncovkou „_ALL“ obsahující data ze všech snímků v dané složce.
 
 
 # Tipy a triky, chyby - info update ještě dnes
