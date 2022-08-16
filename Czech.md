@@ -15,7 +15,7 @@ Makra jsou sekvenčně číslována podle pořadí jejich spuštění. Pro sprá
 Z původního snímku byla manuálně vytvořena černobílá maska. Název masky musí obsahovat název původního snímku a končit slovem „skeleton“. Všechny masky musí být uloženy ve složce pojmenované „skeleton“ v příslušném adresáři obsahujícím původními snímky.
 
 
-[[Ukázka manuálně vytvořené masky][https://github.com/kebrles/auxin-analysis-fiji/blob/main/GitHub_wiki_images/mask_nuclei.png)|width=400px]]
+[[Ukázka manuálně vytvořené masky][https://github.com/kebrles/auxin-analysis-fiji/blob/main/GitHub_wiki_images/mask_nuclei.png|width=400px]]
 
 ## Postup spouštění maker
 Pro další kroky procesu analýzy se použijí makra ze složky `/Fiji_macros/macros_skelets`, a to v pořadí uvedeném níže.
