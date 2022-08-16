@@ -18,25 +18,19 @@ Z původního snímku byla manuálně vytvořena černobílá maska. Název mask
 Pro další kroky procesu analýzy se použijí makra ze složky `/Fiji_macros/macros_skelets`.
 
 **Kroky zpracování:**
-1. `2_find_ROIs.ijm` - spustí se pro samostatný snímek, nebo `2_find_ROIs_whole_folder.ijm` pro celou složku snímků, vyhledané ROI se uloží pro každý snímek zvlášť do složky s koncovkou „_raw_ROIs“.
-První použité makro otevře měřený snímek (nasnímaný jako Z-Stack) a k němu příslušnou předem vytvořenou masku. Dále podle masky vytvoří ROI pro jednotlivé objekty, které automaticky jednotlivě zařadí do nejvhodnějšího řezu původního snímku podle toho, kde je hodnota signálu „pod čarou“ nejsilnější.
+1. `2_find_ROIs.ijm` – spustí vyhledání ROI buněk podle předem vytvořené masky pro samostatný snímek, dále `2_find_ROIs_whole_folder.ijm` provede vyhledání ROI pro celou složku snímků; vyhledané ROI automaticky jednotlivě zařadí podle původního snímku do nejvhodnějšího řezu, kde je nejvyšší intenzita signálu pro oblast plazmatické membrány dané buňky; nakonec uloží ROI pro každý snímek zvlášť do vlastní složky s koncovkou „_raw_ROIs“
 
-2. `3_review_image.ijm` – otevře se vybraný snímek s příslušnými ROI, provede se kontrola, zda došlo k zařazení vybraných buněk do různých řezů Z-Stacku (v případě zařazení všech ROI do jednoho řezu je řešení uvedeno v části „Tipy a triky“)
+2. `3_review_image.ijm` – otevře vybraný snímek s příslušnými ROI; manuálně se provede kontrola, zda došlo k zařazení ROI buněk do různých řezů v Z-Stacku; manuálně se vymažou ROI nevhodné pro analýzu nebo ROI nechtěných buněk (v mém případě příliš malé buňky, buňky stomatální linie)
 
-3. manuálně se vymažou ROI nevhodné pro analýzu a také malé buňky stomatální linie
-V dalších kroku se z ROI manageru manuálně vymažou buňky, které nejsou v zájmu měření – v mém případě to byly příliš malé buňky a buňky stomatální linie, a také případné objekty, které mohly vzniknout jako artefakty při tvorbě masky.
+3. `6_save_preselected_ROIs.ijm` – zbylé ROI pro daný snímek automaticky uloží do složky s koncovkou „_preselected_ROIs“ a vymazané ROI uloží do složky s koncovkou „_stomata_ROIs“ pro možnost dalšího zpracovaní v případě potřeby
 
-4. `6_save_preselected_ROIs.ijm` - zbylé ROI se uloží do složky s koncovkou „_preselected_ROIs“ a vymazané se uloží do složky s koncovkou „_stomata_ROIs“ 
-Zbylé ROI představující dlaždicové buňky se uloží pomocí dalšího makra, které zároveň vytvoří složku pro vymazané ROI a ty se uloží jako buňky stomatální linie, se kterými se tak dá později dále pracovat.
+4. `7_open_preselected_ROIs.ijm` – otevře předem vybrané ROI pro analýzu a jsou tak umožněny konečné úpravy ROI a případně dodatečné promazání
 
-5. `7_open_preselected_ROIs.ijm` - otevře vybrané ROI pro analýzu a je možnost ještě je případně upravit nebo vymazat
+5. `8_save_selected_ROIs.ijm` – uloží finální ROI pro měření do složky s koncovkou „_selected_ROIs“
 
-6. `8_save_selected_ROIs.ijm` - uloží finální ROI do složky s koncovkou „_selected_ROIs“
+6. `9_measure.ijm` – naměří data pro vybrané ROI samostatného snímku, nebo `9_measure_whole_folder.ijm` celé složky – makro změří pro každý ROI předem nastavené hodnoty nejprve v oblasti o tloušťce 2 pixely představující plazmatickou membránu buňky a poté v oblasti představující celý vnitřek příslušné buňky; makro automaticky uloží naměřené hodnoty pro každý snímek zvlášť do souboru `.csv`
 
-7.  `9_measure.ijm` nakonec-pro měření vybraných ROI se použije pro samostatný snímek, nebo 9_measure_whole_folder pro celou složku – makro uloží naměřené hodnoty pro každý snímek zvlášť do souboru `.csv`
-Pomocí dalšího makra dojde k naměření hodnot pro vybrané ROI. Makro změří pro každou buňku hodnoty oblasti o tloušťce 2 pixely znázorňující plazmatickou membránu a k tomu také oblast představující celý vnitřek buňky. Naměřené hodnoty se pro každý snímek automaticky uloží do vlastních .csv souborů.
-
-Ve složce `/Fiji_macros/macros_skelets/optional` jsou makra s volitelnými mezikroky (příklad?)
+* Ve složce `/Fiji_macros/macros_skelets/optional` jsou navíc makra představující volitelné mezikroky. (příklad?)
 
 
 # Makra pro kvantitativní metodu vyhodnocení auxinem řízené genové exprese pomocí obrazové analýzy
