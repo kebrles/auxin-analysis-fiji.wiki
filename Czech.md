@@ -69,7 +69,7 @@ Postup:
 V programu python se za použití příslušného skriptu nechají sloučit hodnoty zapsané v .csv souborech pro jednotlivé snímky v měřené složce. V případě skriptů pro lokalizaci přenašečů dojde také k automatickému vypočítání poměru hodnot signálu na PM/vnitrobuněčného signálu pro každou buňku. V případě R2D2 dojde k vypočítání poměru mezi signálem mDII/DII. Výsledkem je jeden souhrnný soubor .csv s koncovkou „_ALL“ obsahující data ze všech snímků v dané složce.
 
 
-# Tipy a triky, chyby - nedokončené
+# Tipy a triky, chyby
 
 - Je potřeba mít makra uložená na správném místě v počítači, aby fungovalo to volání… nebo si to nějak změnit. A musí to být ve složce s názvem my_macros.
 - Pro otevírání obrázků pro analýzu celé složky na začátku je potřeba mít vyplou možnost, kde se program ptá na formát při otevírání fotky.
