@@ -6,35 +6,35 @@ Byly provedeny dva druhy měření:
 * fluorescenční signál na plazmatické membráně a ve vnitrobuněčném prostoru - snímáno v 1 fluorescenčním kanálu
 * fluorescenční signál v jádrech - snímáno v 1 (DII-VENUS, mDII-VENUS) nebo 2 fluorescenčních kanálech (R2D2) + světelném kanálu
    
-
 ## Popis maker
 Makra jsou sekvenčně číslována podle pořadí jejich spuštění.
-
 
 # Měření intenzity signálu na plazmatické membráně a uvnitř buněk (kvantitativní vyhodnocení lokalizace auxinových přenašečů pomocí obrazové analýzy)
 
 ## Manuální příprava dat
 Z původního snímku byla manuálně vytvořena černobílá maska. Název masky obsahuje název původního snímku a končí slovem „skeleton“. Všechny masky jsou uloženy ve složce pojmenované „skeleton“ v příslušném adresáři obsahujícím původními snímky.
 
-První použité makro otevře měřený snímek (nasnímaný jako Z-Stack) a k němu příslušnou předem vytvořenou masku. Dále podle masky vytvoří ROI pro jednotlivé objekty, které automaticky jednotlivě zařadí do nejvhodnějšího řezu původního snímku podle toho, kde je hodnota signálu „pod čarou“ nejsilnější. V dalších kroku se z ROI manageru manuálně vymažou buňky, které nejsou v zájmu měření – v mém případě to byly příliš malé buňky a buňky stomatální linie, a také případné objekty, které mohly vzniknout jako artefakty při tvorbě masky. Zbylé ROI představující dlaždicové buňky se uloží pomocí dalšího makra, které zároveň vytvoří složku pro vymazané ROI a ty se uloží jako buňky stomatální linie, se kterými se tak dá později dále pracovat. Pomocí dalšího makra dojde k naměření hodnot pro vybrané ROI. Makro změří pro každou buňku hodnoty oblasti o tloušťce 2 pixely znázorňující plazmatickou membránu a k tomu také oblast představující celý vnitřek buňky. Naměřené hodnoty se pro každý snímek automaticky uloží do vlastních .csv souborů.
-
-
-### Postup spouštění maker
+## Postup spouštění maker
 Pro další kroky procesu analýzy se použijí makra ze složky `/Fiji_macros/macros_skelets`.
 
 **Kroky zpracování:**
-1. `2_find_ROIs.ijm` - jako první se použije makro  pro samostatný snímek, nebo 2_find_ROIs_whole_folder pro celou složku snímků, vyhledané ROI se uloží pro každý snímek zvlášť do složky s koncovkou „_raw_ROIs“.
+1. `2_find_ROIs.ijm` - spustí se pro samostatný snímek, nebo `2_find_ROIs_whole_folder.ijm` pro celou složku snímků, vyhledané ROI se uloží pro každý snímek zvlášť do složky s koncovkou „_raw_ROIs“.
+První použité makro otevře měřený snímek (nasnímaný jako Z-Stack) a k němu příslušnou předem vytvořenou masku. Dále podle masky vytvoří ROI pro jednotlivé objekty, které automaticky jednotlivě zařadí do nejvhodnějšího řezu původního snímku podle toho, kde je hodnota signálu „pod čarou“ nejsilnější.
+
 2. `3_review_image.ijm` – otevře se vybraný snímek s příslušnými ROI, provede se kontrola, zda došlo k zařazení vybraných buněk do různých řezů Z-Stacku (v případě zařazení všech ROI do jednoho řezu je řešení uvedeno v části „Tipy a triky“)
 
 3. manuálně se vymažou ROI nevhodné pro analýzu a také malé buňky stomatální linie
+V dalších kroku se z ROI manageru manuálně vymažou buňky, které nejsou v zájmu měření – v mém případě to byly příliš malé buňky a buňky stomatální linie, a také případné objekty, které mohly vzniknout jako artefakty při tvorbě masky.
 
 4. `6_save_preselected_ROIs.ijm` - zbylé ROI se uloží do složky s koncovkou „_preselected_ROIs“ a vymazané se uloží do složky s koncovkou „_stomata_ROIs“ 
+Zbylé ROI představující dlaždicové buňky se uloží pomocí dalšího makra, které zároveň vytvoří složku pro vymazané ROI a ty se uloží jako buňky stomatální linie, se kterými se tak dá později dále pracovat.
 
 5. `7_open_preselected_ROIs.ijm` - otevře vybrané ROI pro analýzu a je možnost ještě je případně upravit nebo vymazat
 
 6. `8_save_selected_ROIs.ijm` - uloží finální ROI do složky s koncovkou „_selected_ROIs“
 
 7.  `9_measure.ijm` nakonec-pro měření vybraných ROI se použije pro samostatný snímek, nebo 9_measure_whole_folder pro celou složku – makro uloží naměřené hodnoty pro každý snímek zvlášť do souboru `.csv`
+Pomocí dalšího makra dojde k naměření hodnot pro vybrané ROI. Makro změří pro každou buňku hodnoty oblasti o tloušťce 2 pixely znázorňující plazmatickou membránu a k tomu také oblast představující celý vnitřek buňky. Naměřené hodnoty se pro každý snímek automaticky uloží do vlastních .csv souborů.
 
 Ve složce `/Fiji_macros/macros_skelets/optional` jsou makra s volitelnými mezikroky (příklad?)
 
