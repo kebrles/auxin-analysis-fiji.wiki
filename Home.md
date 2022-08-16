@@ -38,3 +38,50 @@ For the next steps of the analysis, macros from the `/Fiji_macros/macros_skelets
 
 * In addition, there are macros representing optional intermediate steps in the `/Fiji_macros/macros_skelets/optional` folder.
 
+# Measurement of fluorescence signal intensity in cell nuclei (quantitative evaluation of auxin-driven gene expression by image analysis)
+
+## Manual data preparation
+
+Not required.
+
+## Procedure for running the macros
+
+For all steps of the analysis process, macros from the appropriate `/Fiji_macros/macros_VENUS/DII-V`, `/Fiji_macros/macros_VENUS/mDII-V` or `/Fiji_macros/macros_R2D2` folder are used, depending on the type of reporter used, in the order listed below. The choice of the correct set of macros is crucial because of the different number of channels to be imaged and also because of the different fluorescence signal intensities, which require the use of different additional macros for initial image editing.
+
+**Processing steps:**
+1. `1_find_ROIs_whole_folder.ijm` - in the original snapshots, ROIs representing regions of cores are automatically found for the entire folder - the macro modifies the snapshot according to the corresponding helper macro relative to the selected reporter and creates a black and white mask, which is then used to find regions of cores constrained by the specified circularity criterion; for each core, ROIs can be found in multiple slices, so according to the original image, the macro automatically selects the ROI located in the slice where the signal strength for that core region is highest relative to its size, and deletes the overlapping ROIs in that region from the other slices; finally, the macro automatically saves the selected regions, each only once in the image, for each frame separately in the appropriate folder with the ending "_raw_ROIs"
+
+* In the case of R2D2, the macro works only with the channel with the higher signal strength (mDII:ntdTomato) to make ROIs easier to find.
+
+2. `2_review_image.ijm` - opens the original image with the selected ROIs as well as the created mask for possible inspection; in this step it is advisable to manually delete unwanted ROIs that may have been created, for example, in the edge slices
+
+3. `3_save_reviewed_ROIs.ijm` - after checking, saves the remaining ROIs to a folder with the ending "_reviewed_ROIs"
+
+4. `4_open_reviewed_select_ROIs.ijm` - opens the original image with the reviewed ROIs - it is possible to do a final check and delete unwanted ROIs, for example if my goal is not to measure cores in the whole image
+
+5. `5_save_selected_ROIs.ijm` - saves the selected ROIs to a folder with the ending "_selected_ROIs"
+
+6. `6_measure_all_reviewed_whole_folder.ijm` - measure the desired values for all reviewed ROIs in the frames for the entire folder, or `6_measure_selected_whole_folder.ijm` - measure the desired values for all selected ROIs in the frames for the entire folder; save the measured values automatically for each frame separately in the corresponding `.csv` file
+
+* In the case of R2D2, the macro will automatically measure the values for both fluorescence channels separately using the same ROIs; finally, it will save the measured values separately in two `.csv` files distinguished by an extension in the name.
+
+Translated with www.DeepL.com/Translator (free version)
+
+# Macros for additional measurement of the cell size of the respective nuclei
+
+**Processing steps:**
+1. `1_open_selected_ROIs_select_cells.ijm` - opens the original snapshot with the light channel and the previously selected ROIs (folder with the ending "_selected_ROIs"); according to the snapshots, the area of each ROI is manually expanded according to the visible cell boundaries (the ROIs of the cell areas remain assigned the same name to the individual ROIs of the nuclei areas)
+
+2. `2_save_selected_ROIs_cells.ijm` - saves the new ROI areas to a folder with the ending "_selected_ROIs_cells"
+
+3. `3_measure_selected_cells_whole folder.ijm` - automatically measures the values for the ROIs of each frame in the entire folder; automatically saves the measured values for each frame to the appropriate `.csv` files
+
+# Python scripts to merge `.csv` files of individual images across a folder
+
+In the command line, the Python programming language interpreter is used to run the appropriate scripts located in the `/python_csv_merge` folder to automatically merge the values written in the `.csv` files for each snapshot in the folder. In the case of the carrier localization scripts, the plasma membrane/intracellular signal ratios are also automatically calculated for each cell. In the case of R2D2, the ratio of signal values in the fluorescent channels (mDII:ntdTomato/DII:n3xVenus) will be calculated for each cell. The result is then a single summary `.csv` file containing the measured values from all the images in that folder. Scripts can either merge the measured values from all checked ROIs in the frames into a common file with the extension "_ALL", or they can merge the measured values from all selected ROIs in the frames into a file with the extension "_selected_ALL".
+
+# Tips
+* For the macros to work properly, it is necessary to open the images directly and the individual channels separately - in the Bio-Formats Plugins Configuration options, it is necessary to check the Windowless option for the given format of the opened images (in my case Zeiss CZI).
+* To make the macros work properly, it is also necessary to check and possibly manually overwrite the specified directories in the macro editor, from which for example the additional macros are called using the `runMacro` function.
+* A check should also be made in the case of the specified names of the individual channels (e.g. C=0, C=1) in the macros, which may differ in the case of sensing a different number of channels.
+
