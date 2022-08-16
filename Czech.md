@@ -20,7 +20,7 @@ První použité makro otevře měřený snímek (nasnímaný jako Z-Stack) a k 
 
 
 ### Postup spouštění maker
-Pro další kroky se použijí makra ze složky „macros_skelets“
+Pro další kroky se použijí makra ze složky `/Fiji_macros/macros_skelets`
 
 **Kroky zpracování:**
 1. `2_find_ROIs.ijm` - jako první se použije makro  pro samostatný snímek, nebo 2_find_ROIs_whole_folder pro celou složku snímků, vyhledané ROI se uloží pro každý snímek zvlášť do složky s koncovkou „_raw_ROIs“.
@@ -36,7 +36,7 @@ Pro další kroky se použijí makra ze složky „macros_skelets“
 
 7.  `9_measure nakonec`-pro měření vybraných ROI se použije pro samostatný snímek, nebo 9_measure_whole_folder pro celou složku – makro uloží naměřené hodnoty pro každý snímek zvlášť do souboru `.csv`
 
-Ve složce `optional` jsou makra s volitelnými mezikroky (příklad?)
+Ve složce `/Fiji_macros/macros_skelets/optional` jsou makra s volitelnými mezikroky (příklad?)
 
 
 # Makra pro kvantitativní metodu vyhodnocení auxinem řízené genové exprese pomocí obrazové analýzy
