@@ -56,7 +56,10 @@ Pro veškeré kroky procesu analýzy se použijí makra z příslušné složky 
 5. `5_save_selected_ROIs.ijm` – uloží vybrané ROI do složky s koncovkou „_selected_ROIs“
 
 6. `6_measure_all_reviewed_whole_folder.ijm`– změří požadované hodnoty pro všechny zkontrolované ROI ve snímcích pro celou složku, nebo `6_measure_selected_whole_folder.ijm`– změří požadované hodnoty pro všechny vybrané ROI ve snímcích pro celou složku; naměřené hodnoty uloží automaticky pro každý snímek zvlášť do příslušného `.csv` souboru 
-*  V případě R2D2 makro automaticky naměří hodnoty pro oba fluorescenční kanály zvlášť za použití stejných ROI; naměřené hodnoty nakonec uloží zvlášť do dvou `.csv` souborů odlišených koncovkou v názvu.
+*  V případě R2D2 makro automaticky naměří hodnoty pro oba fluorescenční kanály zvlášť za použití stejných ROI; naměřené hodnoty nakonec uloží zvlášť do 
+dvou `.csv` souborů odlišených koncovkou v názvu.
+
+![Ukázka vytvořené masky](https://github.com/kebrles/auxin-analysis-fiji/blopp/main/GitHub_wiki_images/mask_skeleton.png)
 
 ## Makra pro dodatečné změření velikosti buněk příslušných jader
 
