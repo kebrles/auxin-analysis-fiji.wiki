@@ -65,7 +65,6 @@ For all steps of the analysis process, macros from the appropriate `/Fiji_macros
 
 * In the case of R2D2, the macro will automatically measure the values for both fluorescence channels separately using the same ROIs; finally, it will save the measured values separately in two `.csv` files distinguished by an extension in the name.
 
-Translated with www.DeepL.com/Translator (free version)
 
 # Macros for additional measurement of the cell size of the respective nuclei
 
