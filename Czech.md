@@ -12,7 +12,7 @@ Makra jsou sekvenčně číslována podle pořadí jejich spuštění. Pro sprá
 # Měření intenzity fluorescenčního signálu na plazmatické membráně a uvnitř buněk (kvantitativní vyhodnocení lokalizace auxinových přenašečů pomocí obrazové analýzy)
 
 ## Manuální příprava dat
-Z původního snímku byla manuálně vytvořena černobílá maska. Název masky obsahuje název původního snímku a končí slovem „skeleton“. Všechny masky jsou uloženy ve složce pojmenované „skeleton“ v příslušném adresáři obsahujícím původními snímky.
+Z původního snímku byla manuálně vytvořena černobílá maska. Název masky musí obsahovat název původního snímku a končit slovem „skeleton“. Všechny masky musí být uloženy ve složce pojmenované „skeleton“ v příslušném adresáři obsahujícím původními snímky.
 
 ![Ukázka manuálně vytvořené masky](https://github.com/kebrles/auxin-analysis-fiji/blopp/main/GitHub_wiki_images/mask_skeleton.png)
 
