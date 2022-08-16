@@ -15,7 +15,7 @@ Makra jsou sekvenčně číslována podle pořadí jejich spuštění. Pro sprá
 Z původního snímku byla manuálně vytvořena černobílá maska. Název masky musí obsahovat název původního snímku a končit slovem „skeleton“. Všechny masky musí být uloženy ve složce pojmenované „skeleton“ v příslušném adresáři obsahujícím původními snímky.
 
 
-[[https://github.com/kebrles/auxin-analysis-fiji/blob/main/GitHub_wiki_images/mask_nuclei.png|width=400px]]
+[[https://github.com/kebrles/auxin-analysis-fiji/blob/main/GitHub_wiki_images/mask_skeleton.png|width=400px]]
 
 ## Postup spouštění maker
 Pro další kroky procesu analýzy se použijí makra ze složky `/Fiji_macros/macros_skelets`, a to v pořadí uvedeném níže.
@@ -35,7 +35,8 @@ Pro další kroky procesu analýzy se použijí makra ze složky `/Fiji_macros/m
 
 * Ve složce `/Fiji_macros/macros_skelets/optional` jsou navíc makra představující volitelné mezikroky.
 
-![Ukázka výstupních souborů](https://github.com/kebrles/auxin-analysis-fiji/blopp/main/GitHub_wiki_images/mask_skeleton.png)
+[[https://github.com/kebrles/auxin-analysis-fiji/blob/main/GitHub_wiki_images/output_files_example.png|width=280px]]
+
 
 # Měření intenzity fluorescenčního signálu v oblasti buněčných jader (kvantitativní vyhodnocení auxinem řízené genové exprese pomocí obrazové analýzy)
 
@@ -61,7 +62,9 @@ Pro veškeré kroky procesu analýzy se použijí makra z příslušné složky 
 *  V případě R2D2 makro automaticky naměří hodnoty pro oba fluorescenční kanály zvlášť za použití stejných ROI; naměřené hodnoty nakonec uloží zvlášť do 
 dvou `.csv` souborů odlišených koncovkou v názvu.
 
-![Ukázka vytvořené masky](https://github.com/kebrles/auxin-analysis-fiji/blopp/main/GitHub_wiki_images/mask_skeleton.png)
+
+[[https://github.com/kebrles/auxin-analysis-fiji/blob/main/GitHub_wiki_images/mask_nuclei.png|width=400px]]
+
 
 ## Makra pro dodatečné změření velikosti buněk příslušných jader
 
