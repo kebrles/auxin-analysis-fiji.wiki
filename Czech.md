@@ -30,7 +30,7 @@ Pro další kroky procesu analýzy se použijí makra ze složky `/Fiji_macros/m
 
 6. `9_measure.ijm` – naměří data pro vybrané ROI samostatného snímku, nebo `9_measure_whole_folder.ijm` celé složky – makro změří pro každý ROI předem nastavené hodnoty nejprve v oblasti o tloušťce 2 pixely představující plazmatickou membránu buňky a poté v oblasti představující celý vnitřek příslušné buňky; makro automaticky uloží naměřené hodnoty pro každý snímek zvlášť do souboru `.csv`
 
-* Ve složce `/Fiji_macros/macros_skelets/optional` jsou navíc makra představující volitelné mezikroky. (příklad?)
+* Ve složce `/Fiji_macros/macros_skelets/optional` jsou navíc makra představující volitelné mezikroky.
 
 
 # Měření intenzity fluorescenčního signálu v oblasti buněčných jader (kvantitativní vyhodnocení auxinem řízené genové exprese pomocí obrazové analýzy)
