@@ -19,6 +19,8 @@ Macros are sequentially numbered according to the order of their execution. For 
 
 A black and white mask was manually created from the original image. The mask name must contain the name of the original image and end with the word "skeleton". All masks must be stored in a folder named "skeleton" in the appropriate directory containing the original images.
 
+[[https://github.com/kebrles/auxin-analysis-fiji/blob/main/GitHub_wiki_images/mask_skeleton.png|width=400px]]
+
 ## Procedure for running the macros
 
 For the next steps of the analysis, macros from the `/Fiji_macros/macros_skelets` folder are used in the order listed below.
@@ -37,6 +39,9 @@ For the next steps of the analysis, macros from the `/Fiji_macros/macros_skelets
 6. `9_measure.ijm` - measure data for the selected ROI of a single frame, or `9_measure_whole_folder.ijm` of the whole folder - the macro measures for each ROI the preset values first in a 2 pixel thick area representing the plasma membrane of the cell and then in an area representing the whole inside of the respective cell; the macro automatically saves the measured values for each frame separately in a `.csv` file
 
 * In addition, there are macros representing optional intermediate steps in the `/Fiji_macros/macros_skelets/optional` folder.
+
+[[https://github.com/kebrles/auxin-analysis-fiji/blob/main/GitHub_wiki_images/output_files_example.png|width=280px]]
+
 
 # Measurement of fluorescence signal intensity in cell nuclei (quantitative evaluation of auxin-driven gene expression by image analysis)
 
@@ -64,6 +69,9 @@ For all steps of the analysis process, macros from the appropriate `/Fiji_macros
 6. `6_measure_all_reviewed_whole_folder.ijm` - measure the desired values for all reviewed ROIs in the frames for the entire folder, or `6_measure_selected_whole_folder.ijm` - measure the desired values for all selected ROIs in the frames for the entire folder; save the measured values automatically for each frame separately in the corresponding `.csv` file
 
 * In the case of R2D2, the macro will automatically measure the values for both fluorescence channels separately using the same ROIs; finally, it will save the measured values separately in two `.csv` files distinguished by an extension in the name.
+
+
+[[https://github.com/kebrles/auxin-analysis-fiji/blob/main/GitHub_wiki_images/mask_nuclei.png|width=400px]]
 
 
 # Macros for additional measurement of the cell size of the respective nuclei
