@@ -67,16 +67,10 @@ Pro veškeré kroky procesu analýzy se použijí makra z příslušné složky 
 
 # Skripty pro použití v programu Python
 
-V programu python se za použití příslušného skriptu nechají automaticky sloučit hodnoty zapsané v `.csv` souborech pro jednotlivé snímky v dané složce. V případě skriptů na lokalizaci přenašečů dojde také pro každou buňku k automatickému vypočítání poměru hodnot signálu na plazmatické membráně/vnitrobuněčného signálu. V případě R2D2 dojde pro každou buňku k vypočítání poměru mezi hodnotami signálu ve fluorescenčních kanálech (mDII:ntdTomato/DII:n3xVenus). Výsledkem je pak v každém případě jeden souhrnný soubor `.csv` s koncovkou „_ALL“ obsahující data ze všech snímků v dané složce.
+V programu python se za použití příslušného skriptu umístěného ve složce `/python_csv_merge` nechají automaticky sloučit hodnoty zapsané v `.csv` souborech pro jednotlivé snímky v dané složce. V případě skriptů na lokalizaci přenašečů dojde také pro každou buňku k automatickému vypočítání poměru hodnot signálu na plazmatické membráně/vnitrobuněčného signálu. V případě R2D2 dojde pro každou buňku k vypočítání poměru mezi hodnotami signálu ve fluorescenčních kanálech (mDII:ntdTomato/DII:n3xVenus). Výsledkem je pak jeden souhrnný soubor `.csv` obsahující naměřené hodnoty ze všech snímků v dané složce. Skripty mohou sloučit buď naměřené hodnoty ze všech zkontrolovaných ROI ve snímcích do společného souboru s koncovkou „_ALL“, nebo mohou sloučit naměřené hodnoty ze všech vybraných ROI ve snímcích do souboru s koncovkou "_selected_ALL".
 
+# Tipy
 
-# Tipy a triky, chyby - info update ještě dnes
-
-- Je potřeba mít makra uložená na správném místě v počítači, aby fungovalo to volání… nebo si to nějak změnit. A musí to být ve složce s názvem my_macros.
-- Pro otevírání obrázků pro analýzu celé složky na začátku je potřeba mít vyplou možnost, kde se program ptá na formát při otevírání fotky.
-- Chyba při hledání best stacku…. Může se stát, že se všechny buňky zařadí do jednoho stacku… řešení je možná mít otevřené zároveň i ty pomocná makra a ty obě makra číslo 1, ale spíš myslim, že pomohlo nejdřív udělat to pro jednu fotku zvlášť za použití makra 2_find_ROIs a pak až teprve to pustit pro celou složku. 
-- Kontrola pojmenování kanálů C=0 a tak jako ten červený a zelený…
-- taky záleží, kolik kanálů člověk snímal… třeba já tam mám navíc ten světelný kanál, ale kdyby tam nebyl, tak se to musí upravit celé jinak 
-- Data je potřeba mít rozdělená do složek podle příslušných linií. V případě měření lokalizace auxinových přenašečů je vyžadována navíc složka obsahující veškeré předem vytvořené masky k měřeným mikroskopickým snímkům.
-- Při použití merge v Pythonu je potřeba napsat kód a buď _selected pro sloučení všech _selected nebo nic pro sloučení dat měřených z celých snímků.
-
+* Pro správné fungování maker je nutné, aby se snímky otevíraly přímo a jednotlivé kanály samostatně – v možnostech Bio-Formats Plugins Configuration je nutné zaškrtnout možnost Windowless pro daný formát otevíraných snímků (v mém případě Zeiss CZI).
+* Pro spávné fungování maker je dále nutné v editoru maker zkontrolovat a případně manuálně přepsat uvedené adresáře, ze kterých se volají například doplňová makra pomocí funkce `runMacro`.
+* Kontrola by měla být provedena také v případě uvedených názvů jednotlivých kanálů (např. C=0, C=1) v makrech, které se může lišit v případě snímání odlišného množství kanálů.
