@@ -56,7 +56,7 @@ Podrobně:
 - v případě linií R2D2 dojde automaticky k měření jader pro oba kanály za použití stejných ROI, naměřená data se uloží zvlášť do vlastních .csv souborů 
 
 
-Makra pro měření velikosti buněk u příslušných jader
+## Makra pro měření velikosti buněk u příslušných jader
 
 Postup:
 - 1_open_selected_ROIs_select_cells --- Otevře snímek i se světleným kanálem a ROI vybraných jader. Podle snímků se manuálně roztáhne každé jádro přibližně dle hranic buněk. ROI buněk tak zůstanou přiřazené k jednotlivým jádrům. 
@@ -64,12 +64,12 @@ Postup:
 - 3_measure_selected_cells_whole folder --- Nakonec se nechají automaticky změřit data pro buňky v celé složce a dojde k uložení dat do jednotlivých souborů .csv.
 
 
-Skripty pro použití v programu Python
+# Skripty pro použití v programu Python
 
 V programu python se za použití příslušného skriptu nechají sloučit hodnoty zapsané v .csv souborech pro jednotlivé snímky v měřené složce. V případě skriptů pro lokalizaci přenašečů dojde také k automatickému vypočítání poměru hodnot signálu na PM/vnitrobuněčného signálu pro každou buňku. V případě R2D2 dojde k vypočítání poměru mezi signálem mDII/DII. Výsledkem je jeden souhrnný soubor .csv s koncovkou „_ALL“ obsahující data ze všech snímků v dané složce.
 
 
-Tipy a triky, chyby - nedokončené
+# Tipy a triky, chyby - nedokončené
 
 - Je potřeba mít makra uložená na správném místě v počítači, aby fungovalo to volání… nebo si to nějak změnit. A musí to být ve složce s názvem my_macros.
 - Pro otevírání obrázků pro analýzu celé složky na začátku je potřeba mít vyplou možnost, kde se program ptá na formát při otevírání fotky.
