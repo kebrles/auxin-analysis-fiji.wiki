@@ -83,6 +83,6 @@ V příkazové řádce se pomocí interpretu programovacího jazyka Python spou�
 
 # Tipy
 
-* Pro správné fungování maker je nutné, aby se snímky otevíraly přímo a jednotlivé kanály samostatně – v možnostech Bio-Formats Plugins Configuration je nutné zaškrtnout možnost Windowless pro daný formát otevíraných snímků (v mém případě Zeiss CZI).
+* Pro správné fungování maker je nutné, aby se snímky otevíraly přímo a jednotlivé kanály samostatně – v možnostech Bio-Formats Plugins Configuration je nutné zaškrtnout možnost "Windowless" pro daný formát otevíraných snímků (v mém případě Zeiss CZI).
 * Pro spávné fungování maker je dále nutné v editoru maker zkontrolovat a případně manuálně přepsat uvedené adresáře, ze kterých se volají například doplňová makra pomocí funkce `runMacro`.
 * Kontrola by měla být provedena také v případě uvedených názvů jednotlivých kanálů (např. C=0, C=1) v makrech, které se může lišit v případě snímání odlišného množství kanálů.
