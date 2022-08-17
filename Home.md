@@ -54,19 +54,19 @@ Not required.
 For all steps of the analysis process, macros from the appropriate `/Fiji_macros/macros_VENUS/DII-V`, `/Fiji_macros/macros_VENUS/mDII-V` or `/Fiji_macros/macros_R2D2` folder are used, depending on the type of reporter used, in the order listed below. The choice of the correct set of macros is crucial because of the different number of channels used during image acquisition and also because of the different fluorescence signal intensities, which require the use of different auxiliary macros for initial image editing.
 
 **Processing steps:**
-1. `1_find_ROIs_whole_folder.ijm` - in the original snapshots, ROIs representing regions of cores are automatically found for the entire folder - the macro modifies the snapshot according to the corresponding helper macro relative to the selected reporter and creates a black and white mask, which is then used to find regions of cores constrained by the specified circularity criterion; for each core, ROIs can be found in multiple slices, so according to the original image, the macro automatically selects the ROI located in the slice where the signal strength for that core region is highest relative to its size, and deletes the overlapping ROIs in that region from the other slices; finally, the macro automatically saves the selected regions, each only once in the image, for each frame separately in the appropriate folder with the ending "_raw_ROIs"
+1. `1_find_ROIs_whole_folder.ijm` - in the original images, ROIs representing regions of nuclei are automatically found for the entire folder - the macro modifies the image according to the corresponding auxiliary macro relative to the selected reporter and creates a black and white mask, which is then used to find regions of nuclei according to the specified circularity criterion; for each nuclei, ROIs can be found in multiple slices, so according to the original image, the macro automatically selects the ROI located in the slice where the signal strength for that nucleus region is highest relative to its size, and deletes the overlapping ROIs in that region from the other slices; finally, the macro automatically saves the selected regions, each only once in the image, for each frame separately in the appropriate folder with the ending "_raw_ROIs"
 
 * In the case of R2D2, the macro works only with the channel with the higher signal strength (mDII:ntdTomato) to make ROIs easier to find.
 
-2. `2_review_image.ijm` - opens the original image with the selected ROIs as well as the created mask for possible inspection; in this step it is advisable to manually delete unwanted ROIs that may have been created, for example, in the edge slices
+2. `2_review_image.ijm` - opens the original image with the selected ROIs as well as the created mask for possible inspection; in this step it is advisable to manually delete unwanted ROIs that may have been created, for example, in the first or last slices
 
 3. `3_save_reviewed_ROIs.ijm` - after checking, saves the remaining ROIs to a folder with the ending "_reviewed_ROIs"
 
-4. `4_open_reviewed_select_ROIs.ijm` - opens the original image with the reviewed ROIs - it is possible to do a final check and delete unwanted ROIs, for example if my goal is not to measure cores in the whole image
+4. `4_open_reviewed_select_ROIs.ijm` - opens the original image with the reviewed ROIs - it is possible to do a final check and delete unwanted ROIs, for example if my goal is not to measure nuclei in the whole image
 
 5. `5_save_selected_ROIs.ijm` - saves the selected ROIs to a folder with the ending "_selected_ROIs"
 
-6. `6_measure_all_reviewed_whole_folder.ijm` - measure the desired values for all reviewed ROIs in the frames for the entire folder, or `6_measure_selected_whole_folder.ijm` - measure the desired values for all selected ROIs in the frames for the entire folder; save the measured values automatically for each frame separately in the corresponding `.csv` file
+6. `6_measure_all_reviewed_whole_folder.ijm` - measures the desired values for all reviewed ROIs in the images for the entire folder, or `6_measure_selected_whole_folder.ijm` - measures the desired values for all selected ROIs in the images for the entire folder; saves the measured values automatically for each image separately in the corresponding `.csv` file
 
 * In the case of R2D2, the macro will automatically measure the values for both fluorescence channels separately using the same ROIs; finally, it will save the measured values separately in two `.csv` files distinguished by an extension in the name.
 
