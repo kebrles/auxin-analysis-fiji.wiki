@@ -77,18 +77,18 @@ For all steps of the analysis process, macros from the appropriate `/Fiji_macros
 # Macros for additional measurement of the cell size of the respective nuclei
 
 **Processing steps:**
-1. `1_open_selected_ROIs_select_cells.ijm` - opens the original snapshot with the light channel and the previously selected ROIs (folder with the ending "_selected_ROIs"); according to the snapshots, the area of each ROI is manually expanded according to the visible cell boundaries (the ROIs of the cell areas remain assigned the same name to the individual ROIs of the nuclei areas)
+1. `1_open_selected_ROIs_select_cells.ijm` - opens the original image with the light channel and the previously selected ROIs (folder with the ending "_selected_ROIs"); according to the images, the area of each ROI is manually expanded according to the visible cell boundaries (the ROIs of the cell areas remain assigned the same name to the individual ROIs of the nuclei areas)
 
 2. `2_save_selected_ROIs_cells.ijm` - saves the new ROI areas to a folder with the ending "_selected_ROIs_cells"
 
-3. `3_measure_selected_cells_whole folder.ijm` - automatically measures the values for the ROIs of each frame in the entire folder; automatically saves the measured values for each frame to the appropriate `.csv` files
+3. `3_measure_selected_cells_whole folder.ijm` - automatically measures the values for the ROIs of each image in the entire folder; automatically saves the measured values for each image to the appropriate `.csv` files
 
-# Python scripts to merge `.csv` files of individual images across a folder
+# Python scripts to merge `.csv` files of individual images in a whole folder
 
-In the command line, the Python programming language interpreter is used to run the appropriate scripts located in the `/python_csv_merge` folder to automatically merge the values written in the `.csv` files for each snapshot in the folder. In the case of the carrier localization scripts, the plasma membrane/intracellular signal ratios are also automatically calculated for each cell. In the case of R2D2, the ratio of signal values in the fluorescent channels (mDII:ntdTomato/DII:n3xVenus) will be calculated for each cell. The result is then a single summary `.csv` file containing the measured values from all the images in that folder. Scripts can either merge the measured values from all checked ROIs in the frames into a common file with the extension "_ALL", or they can merge the measured values from all selected ROIs in the frames into a file with the extension "_selected_ALL".
+In the command line, the Python programming language interpreter is used to run the appropriate scripts located in the `/python_csv_merge` folder to automatically merge the values written in the `.csv` files for each image in the folder. In the case of the carrier localization scripts, the plasma membrane/intracellular signal ratios are also automatically calculated for each cell. In the case of R2D2, the ratio of signal values in the fluorescent channels (mDII:ntdTomato/DII:n3xVenus) are calculated for each cell. The result is then a single summary `.csv` file containing the measured values from all the images in that folder. Scripts can either merge the measured values from all reviewed ROIs in the pictures into a common file with the extension "_ALL", or they can merge the measured values from all selected ROIs in the images into a file with the extension "_selected_ALL".
 
 # Tips
-* For the macros to work properly, it is necessary to open the images directly and the individual channels separately - in the Bio-Formats Plugins Configuration options, it is necessary to check the Windowless option for the given format of the opened images (in my case Zeiss CZI).
+* For the macros to work properly, it is necessary to open the images directly and the individual channels separately - in the Bio-Formats Plugins Configuration options, it is necessary to check the "Windowless" option for the given format of the opened images (in my case Zeiss CZI).
 * To make the macros work properly, it is also necessary to check and possibly manually overwrite the specified directories in the macro editor, from which for example the additional macros are called using the `runMacro` function.
-* A check should also be made in the case of the specified names of the individual channels (e.g. C=0, C=1) in the macros, which may differ in the case of sensing a different number of channels.
+* A check should also be made in the case of the specified names of the individual channels (e.g. C=0, C=1) in the macros, which may differ in the case of a different number of channels used for image acquisition.
 
